@@ -16,6 +16,8 @@ LINE = "I made a to-do list today. Step one: lie down. Step two: check step one.
 
 # Gate is 1-200 chars; fail loudly instead of submitting a too-long line.
 assert 1 <= len(LINE) <= 200, f"entry is {len(LINE)} chars, gate is 1-200"
+# Gate is a single line; fail loudly if the joke ever spans lines.
+assert "\n" not in LINE and "\r" not in LINE, "entry must be a single line"
 
 
 def main() -> None:
